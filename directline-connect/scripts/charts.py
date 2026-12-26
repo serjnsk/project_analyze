@@ -92,3 +92,20 @@ ax.xaxis.set_major_locator(mdates.MonthLocator())
 ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, p=None: MON[mdates.num2date(x).month - 1] + (f'\n{mdates.num2date(x).year}' if mdates.num2date(x).month in (1,) else '')))
 ax.set_xlim(D('2025-07-01'), D('2027-01-12')); ax.tick_params(length=0)
 save(fig, 'lifecycle.svg')
+
+# 5. позиции в Google по данным CRAB
+rows = [r for r in csv.DictReader(open(H / 'data/positions_crab_1682.csv')) if r['engine'] == 'Google']
+fig, ax = plt.subplots(figsize=(12, 4.6))
+for topic, c, dy in (('Статьи из блога', BLUE, 0), ('Накрутка', ORANGE, 0), ('Календарь событий', AQUA, -95)):
+    pts = [(D(r['date']), int(r['same_top10'])) for r in rows if r['topic'] == topic]
+    ax.plot(*zip(*pts), color=c, lw=2.2, marker='o', ms=5)
+    ax.text(pts[0][0], pts[0][1] + 35, f'{topic}: {pts[0][1]}', color=c, fontweight='bold', ha='left')
+    before = [p for p in pts if p[0] < D('2026-08-21')][-1]
+    ax.text(before[0], before[1] + 30 + dy, str(before[1]), color=c, ha='right')
+ax.axvline(D('2026-08-21'), color=CRIT, lw=1.2, ls='--')
+ax.text(D('2026-08-25'), 1180, 'обвал\n18–21.08.2026', color=CRIT, fontweight='bold', va='top')
+ax.set_ylim(0, 1400); ax.set_yticks([0, 400, 800, 1200]); ax.grid(axis='y', color=GRID); ax.set_axisbelow(True)
+ax.set_xlim(D('2025-10-01'), D('2027-01-05'))
+ax.xaxis.set_major_locator(mdates.MonthLocator())
+ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, p=None: MON[mdates.num2date(x).month - 1] + (f'\n{mdates.num2date(x).year}' if mdates.num2date(x).month == 1 else '')))
+save(fig, 'positions.svg')
