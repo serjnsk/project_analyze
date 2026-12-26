@@ -14,4 +14,4 @@
 | [06 · Работы](docs/06-works.md) | часы, разработка |
 | [07 · Команда и источники](docs/07-team-and-sources.md) | источники и ограничения |
 
-Данные лежат в [`data/`](data/), графики строит [`scripts/charts.py`](scripts/charts.py). Позиции из CRAB (проект 1682) ещё не добавлены.
+Данные лежат в [`data/`](data/), графики строит [`scripts/charts.py`](scripts/charts.py). Позиции взяты из CRAB (проект 1682), таблицу из выгрузок собирает [`scripts/crab_positions.py`](scripts/crab_positions.py).
