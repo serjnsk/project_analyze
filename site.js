@@ -9,10 +9,11 @@ var D=function(s){return Date.parse(s+'T00:00:00Z')};
 var rows=C.rows.map(function(r){var o={t:D(r[0]),d:r[0]};C.series.forEach(function(q,i){o['s'+i]=r[i+1]});return o});
 var S=C.series.map(function(q,i){return['s'+i,q.color,q.label]});
 var EV=C.events.map(function(e,i){return[i+1,e.from,e.to]});
+var ST=C.stages||[],KC={build:'#1b62b5',exp:'#6a4ce2',down:'#c3302d'};
 var T0=D(C.start),T1=D(C.end),Y0=+C.start.slice(0,4),M0=+C.start.slice(5,7)-1,Y1=+C.end.slice(0,4),YM=C.ymax,tip,cur=null,geo;
 function ru(d){return d.slice(8)+'.'+d.slice(5,7)+'.'+d.slice(0,4)}
 function draw(){
- var W=box.clientWidth,small=W<620,H=small?340:430,L=34,R=8,B=40,T=small?56:40;
+ var W=box.clientWidth,small=W<620,wide=ST.length&&W>=780,H=small?340:wide?470:430,L=C.ymax>999?42:34,R=wide?26:8,B=40,T=wide?84:ST.length?40:small?56:40;
  var X=function(t){return L+(t-T0)/(T1-T0)*(W-L-R)},Y=function(v){return T+(1-v/YM)*(H-T-B)},o='';
  C.ticks.forEach(function(v){o+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="'+(v?'#e4e6ea':'#b9bec7')+'"/><text x="'+(L-7)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>'});
  var first=true;for(var y=Y0,m=M0;y<=Y1;m++){if(m>11){m=0;y++;if(y>Y1)break}
@@ -23,19 +24,25 @@ function draw(){
   else o+='<line x1="'+x+'" x2="'+x+'" y1="'+T+'" y2="'+(H-B)+'" stroke="#9aa0aa" stroke-dasharray="3 3"/>';
   var r=x-last[0]<23?1:0;if(!small)r=0;last[r]=x;var cy=small?(r?36:12):18;
   o+='<circle cx="'+x+'" cy="'+cy+'" r="10.5" fill="#5b5f66"/><text x="'+x+'" y="'+(cy+4.5)+'" text-anchor="middle" style="fill:#fff;font-weight:600">'+e[0]+'</text>'});
+ ST.forEach(function(e,i){var x1=Math.max(L,X(D(e.from))),x2=Math.min(W-R,X(D(e.to))),c=KC[e.kind];
+  o+='<rect x="'+x1+'" y="'+(wide?26:T)+'" width="'+(x2-x1)+'" height="'+(H-B-(wide?26:T))+'" fill="'+c+'" opacity="'+(i%2?.05:.1)+'"/>';
+  o+='<a href="'+(C.stages_page||'')+'#etap-'+(i+1)+'" aria-label="Этап '+(i+1)+'. '+e.name+'"><rect x="'+(x1+1)+'" y="2" width="'+(x2-x1-2)+'" height="24" fill="'+c+'"/><text x="'+(wide?x1+5:(x1+x2)/2)+'" y="19"'+(wide?'':' text-anchor="middle"')+' style="fill:#fff;font-weight:700">'+(i+1)+'</text>'
+   +(wide?e.label.map(function(l,k){return'<text class="st" x="'+(x1+5)+'" y="'+(44+k*16)+'">'+l+'</text>'}).join(''):'')+'</a>'});
+ (C.hits||[]).forEach(function(h){var x=X(D(h[0]));o+='<line x1="'+x+'" x2="'+x+'" y1="26" y2="'+(H-B)+'" stroke="#c3302d" stroke-width="1.5" stroke-dasharray="4 3"/>'});
  S.forEach(function(s){var p='';rows.forEach(function(r){if(r[s[0]]===null)return;p+=(p?'L':'M')+X(r.t).toFixed(1)+' '+Y(r[s[0]]).toFixed(1)});
   o+='<path d="'+p+'" fill="none" stroke="'+s[1]+'" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round"/>'});
  C.marks.forEach(function(k){
   var r=rows.filter(function(q){return q.d===k[0]})[0];if(!r)return;var x=X(r.t),yy=Y(r['s'+k[1]]),c=S[k[1]][1];
   o+='<circle cx="'+x+'" cy="'+yy+'" r="4.5" fill="'+c+'" stroke="#fff" stroke-width="2"/><text class="lbl" x="'+(x+k[3])+'" y="'+(yy+k[4])+'"'+(k[3]?'':' text-anchor="middle"')+'>'+k[2]+'</text>'});
  o+='<g class="cur" visibility="hidden"><line y1="'+T+'" y2="'+(H-B)+'" stroke="#191919" stroke-opacity=".45"/>'+S.map(function(s){return'<circle r="4.5" fill="'+s[1]+'" stroke="#fff" stroke-width="2"/>'}).join('')+'</g>';
- box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" height="'+H+'" role="img" aria-label="'+C.aria+'">'+o+'</svg><div class="tip" aria-live="polite"></div>';
+ box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" height="'+H+'" role="img" aria-label="'+C.aria+'">'+o+'</svg><div class="tip" aria-live="polite"></div>'+(ST.length&&!wide?'<ol class="key">'+ST.map(function(e,i){return'<li><a href="'+(C.stages_page||'')+'#etap-'+(i+1)+'"><b style="background:'+KC[e.kind]+'">'+(i+1)+'</b><span>'+e.name+'<small>'+e.dates+'</small></span></a></li>'}).join('')+'</ol>':'');
  tip=box.querySelector('.tip');geo={X:X,Y:Y,W:W};if(cur!==null)show(cur);
 }
 function show(i){cur=i;var r=rows[i],g=box.querySelector('.cur'),x=geo.X(r.t);g.setAttribute('visibility','visible');
  var ln=g.querySelector('line');ln.setAttribute('x1',x);ln.setAttribute('x2',x);
  S.forEach(function(s,k){var c=g.querySelectorAll('circle')[k],v=r[s[0]];c.setAttribute('visibility',v===null?'hidden':'inherit');if(v!==null){c.setAttribute('cx',x);c.setAttribute('cy',geo.Y(v))}});
- tip.innerHTML='<b>'+ru(r.d)+'</b>'+S.filter(function(s){return r[s[0]]!==null}).map(function(s){return'<span><i style="background:'+s[1]+'"></i>'+s[2]+': '+r[s[0]]+'</span>'}).join('');
+ var sg=ST.filter(function(e){return r.d>=e.from&&r.d<e.to})[0];
+ tip.innerHTML='<b>'+ru(r.d)+'</b>'+(sg?'<span>Этап '+(ST.indexOf(sg)+1)+'. '+sg.name+'</span>':'')+S.filter(function(s){return r[s[0]]!==null}).map(function(s){return'<span><i style="background:'+s[1]+'"></i>'+s[2]+': '+r[s[0]]+'</span>'}).join('');
  tip.style.visibility='visible';var w=tip.offsetWidth,l=x+14;if(l+w>geo.W)l=x-w-14;if(l<0)l=Math.max(0,Math.min(geo.W-w,x-w/2));
  tip.style.transform='translate('+l+'px,'+(geo.W<620?150:90)+'px)'}
 function hide(){cur=null;box.querySelector('.cur').setAttribute('visibility','hidden');tip.style.visibility='hidden'}

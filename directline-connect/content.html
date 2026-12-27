@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Контент и авторы — directline.pro/connect</title>
-<meta name="description" content="Темы, объёмы, внешние авторы">
+<title>Контент — directline.pro/connect</title>
+<meta name="description" content="Правило, копии, тексты, темы">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 24C8 24 8 7 14 7s5 17 10 17 5-5 5-5' fill='none' stroke='%23257de0' stroke-width='4.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../style.css">
 <script>document.documentElement.className='js'</script>
@@ -15,13 +15,160 @@
 <div class="layout">
 <header class="side"><div class="side-in">
 <a class="up" href="../index.html">← Все сайты</a>
-<a class="brand" href="index.html">directline.pro/connect<small>история раздела, 2025–2026</small></a>
+<a class="brand" href="index.html">directline.pro/connect<small>причины падения и план выхода</small></a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Разделы</button>
-<nav id="nav" aria-label="Разделы"><ul><li><a href="index.html">Главное</a></li><li><a href="chronology.html">Хронология</a></li><li><a href="collapse.html">Обвал</a></li><li><a href="causes.html">Причины</a></li><li><a href="recovery.html">Восстановление</a></li><li><a href="content.html" aria-current=page>Контент и авторы</a><ul class="toc"><li><a href="#сколько-всего">Сколько всего</a></li><li><a href="#какие-темы-и-когда">Какие темы и когда</a></li><li><a href="#авторы">Авторы</a></li><li><a href="#правила-для-чужих-статей">Правила для чужих статей</a></li></ul></li><li><a href="works.html">Работы</a></li><li><a href="team.html">Команда и источники</a></li><li><a href="search-console.html">Search Console</a></li><li><a href="content-analysis.html">Анализ контента</a></li></ul></nav>
+<nav id="nav" aria-label="Разделы"><ul><li><a href="index.html">Главное</a></li><li><a href="methodology.html">Методология</a></li><li><a href="chronology.html">Хронология</a></li><li class="grp">Выводы</li><li><a href="causes.html">Причины</a></li><li><a href="plan.html">План выхода</a></li><li class="grp">Данные</li><li><a href="table.html">Сводная таблица</a></li><li><a href="traffic.html">Трафик и позиции</a></li><li><a href="indexing.html">Индексация и ссылки</a></li><li><a href="content.html" aria-current=page>Контент</a></li><li><a href="timeweb.html">Timeweb Community</a></li></ul></nav>
 </div></header>
 <main id="main">
-<h1>Контент и авторы</h1>
-<h2 id="сколько-всего">Сколько всего</h2>
+<h1>Контент</h1>
+<h2 id="вывод">Вывод</h2>
+<p><strong>Полезные страницы остаются в Google. В Коннекте закрываем профили авторов и переписываем статьи, где больше половины текста уже есть на другой странице.</strong></p>
+<figure class="fit"><img src="assets/pages.svg" alt="Из 5 344 страниц 1 792 закрыты тегом noindex для Google, 249 закрыть, 3 303 остаются в Google, из них 28 переписать и 24 открыть"></figure>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Решение</th>
+<th>Страниц</th>
+<th>Способ</th>
+<th>Что входит</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Закрыта для Google</td>
+<td>1 709</td>
+<td>тег <code>googlebot: noindex, nofollow</code></td>
+<td>каталог 1 642, статьи о накрутке 67</td>
+</tr>
+<tr>
+<td>Закрыта для Google</td>
+<td>83</td>
+<td>тег <code>googlebot: noindex</code></td>
+<td>услуги по городам 82, <a href="https://www.directline.pro/web-services/mywidgets/">одна категория каталога</a></td>
+</tr>
+<tr>
+<td>Закрыть для Google</td>
+<td>249</td>
+<td>поставить тег <code>googlebot: noindex</code> в шаблон <code>/connect/user/</code></td>
+<td><a href="table.html?dec=1">профили авторов</a></td>
+</tr>
+<tr>
+<td>Открыть для Google</td>
+<td>24</td>
+<td>снять тег <code>googlebot: noindex, nofollow</code></td>
+<td><a href="plan.html#что-открыть">статьи, закрытые за тему</a></td>
+</tr>
+<tr>
+<td>Переписать</td>
+<td>28</td>
+<td>новый текст, страница остаётся в Google</td>
+<td><a href="#копии">копии статей</a></td>
+</tr>
+<tr>
+<td>Оставить</td>
+<td>3 251</td>
+<td>ничего не менять</td>
+<td>всё остальное</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Как работает закрытие.</strong> Тег <code>&lt;meta name=&quot;googlebot&quot; content=&quot;noindex&quot;&gt;</code> стоит в <code>&lt;head&gt;</code> и действует только на Google. Страница отвечает 200, для читателей и Яндекса открыта, в robots.txt не закрыта. Из Google она уходит после переобхода. <a href="plan.html#какие-страницы-закрываем-и-почему">Почему закрыты</a>.</p>
+<h2 id="сводная-таблица">Сводная таблица</h2>
+<p>Все 5 344 страницы с решением: <strong><a href="table.html">открыть таблицу</a></strong>.</p>
+<h2 id="правило">Правило</h2>
+<ul>
+<li><strong>Копия:</strong> больше 50 % текста совпадает с одной другой страницей. Меню и партнёрские карточки не считаются.</li>
+<li><strong>Из пары переписываем</strong> страницу с меньшими показами. Темы у статей разные, поэтому обе остаются в Google.</li>
+<li><strong>Граница:</strong> только раздел <code>/connect/</code>. Повторы в услугах, городских страницах и блоге в план не входят.</li>
+<li><strong>Профили авторов</strong> закрываются все: медиана 85 слов, 3 клика за 30 дней. Для читателей они остаются. Так же сделано на <a href="timeweb.html">Timeweb Community</a>.</li>
+<li><strong>На решение не влияют:</strong> партнёрская витрина, тема, шаблон, дата, объём, спрос.</li>
+</ul>
+<h2 id="копии">Копии</h2>
+<link rel="stylesheet" href="assets/pivot.css">
+<div class="scroll"><table class="dec"><thead><tr><th>Переписать</th><th>Совпадает</th><th>С какой страницей</th></tr></thead><tbody><tr><td><a href="https://www.directline.pro/connect/p/promt-dlya-napisaniya-kursovoj-raboty-deepseek/" target="_blank" rel="noopener">Промты для помощи в написании курсовой работы с DeepSeek: ТОП-10 запросов</a><small>/connect/p/promt-dlya-napisaniya-kursovoj-raboty-deepseek/</small></td><td>86 %</td><td><a href="https://www.directline.pro/connect/p/promt-dlya-napisaniya-dissertaczii/" target="_blank" rel="noopener">ТОП-10 промтов для помощи в написании диссертации в нейросети</a><small>/connect/p/promt-dlya-napisaniya-dissertaczii/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/nejroset-dlya-napisaniya-dissertacii/" target="_blank" rel="noopener">Нейросети для написания диссертации: обзор 10 онлайн-сервисов в 2026 году</a><small>/connect/p/nejroset-dlya-napisaniya-dissertacii/</small></td><td>73 %</td><td><a href="https://www.directline.pro/connect/p/annotaciya-nejroset/" target="_blank" rel="noopener">Нейросети для аннотаций: 10 ИИ-сервисов для помощи в написании аннотации к тексту или статье онлайн</a><small>/connect/p/annotaciya-nejroset/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/analiz-stihotvoreniya-nejrosetyu/" target="_blank" rel="noopener">Нейросети для анализа стихотворений онлайн: 10 сайтов для помощи в 2026 году</a><small>/connect/p/analiz-stihotvoreniya-nejrosetyu/</small></td><td>71 %</td><td><a href="https://www.directline.pro/connect/p/annotaciya-nejroset/" target="_blank" rel="noopener">Нейросети для аннотаций: 10 ИИ-сервисов для помощи в написании аннотации к тексту или статье онлайн</a><small>/connect/p/annotaciya-nejroset/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/nejroset-dlya-testov/" target="_blank" rel="noopener">Нейросети для решения тестов: обзор 10 ИИ-сервисов для помощи с быстрым прохождением</a><small>/connect/p/nejroset-dlya-testov/</small></td><td>71 %</td><td><a href="https://www.directline.pro/connect/p/annotaciya-nejroset/" target="_blank" rel="noopener">Нейросети для аннотаций: 10 ИИ-сервисов для помощи в написании аннотации к тексту или статье онлайн</a><small>/connect/p/annotaciya-nejroset/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/gamma/" target="_blank" rel="noopener">Что такое Gamma AI: возможности нейросети для создания презентаций</a><small>/connect/p/gamma/</small></td><td>69 %</td><td><a href="https://www.directline.pro/connect/p/analogi-gammy/" target="_blank" rel="noopener">Аналоги Гаммы: ТОП-9 нейросетей для замены Gamma AI</a><small>/connect/p/analogi-gammy/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/nejroset-dlya-konspektov/" target="_blank" rel="noopener">Нейросети для конспектов: 10 ИИ-сервисов для помощи в создании конспектов текста или урока</a><small>/connect/p/nejroset-dlya-konspektov/</small></td><td>68 %</td><td><a href="https://www.directline.pro/connect/p/analogi-chatgpt/" target="_blank" rel="noopener">Аналоги ChatGPT: ТОП-15 альтернатив чата GPT в России бесплатно и платно</a><small>/connect/p/analogi-chatgpt/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/nejroset-otvety-na-voprosy/" target="_blank" rel="noopener">Нейросети для ответов на вопросы: обзор 10 AI-сервисов для помощи с получением ответов</a><small>/connect/p/nejroset-otvety-na-voprosy/</small></td><td>67 %</td><td><a href="https://www.directline.pro/connect/p/annotaciya-nejroset/" target="_blank" rel="noopener">Нейросети для аннотаций: 10 ИИ-сервисов для помощи в написании аннотации к тексту или статье онлайн</a><small>/connect/p/annotaciya-nejroset/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/napisat-zhalobu-s-pomoshhyu-ii/" target="_blank" rel="noopener">Как написать жалобу с помощью ИИ: ТОП-10 нейросетей в 2026 году</a><small>/connect/p/napisat-zhalobu-s-pomoshhyu-ii/</small></td><td>66 %</td><td><a href="https://www.directline.pro/connect/p/sostavit-pretenziyu-s-pomoshhyu-nejroseti/" target="_blank" rel="noopener">Как составить претензию с помощью нейросети: ТОП-10 ИИ-сервисов в 2026 году</a><small>/connect/p/sostavit-pretenziyu-s-pomoshhyu-nejroseti/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/nejroset-dlya-resheniya-zadach-po-nachertatelnoj-geometrii/" target="_blank" rel="noopener">ТОП-10 нейросетей для решения задач по начертательной геометрии</a><small>/connect/p/nejroset-dlya-resheniya-zadach-po-nachertatelnoj-geometrii/</small></td><td>66 %</td><td><a href="https://www.directline.pro/connect/p/nejroset-pereskaz-teksta/" target="_blank" rel="noopener">Лучшие нейросети для пересказа текста: генераторы для пересказа статей</a><small>/connect/p/nejroset-pereskaz-teksta/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/nejroset-dlya-sokrashheniya-teksta/" target="_blank" rel="noopener">Нейросети для сокращения текста: 10 ИИ-сервисов для помощи с сокращениями без потери смысла</a><small>/connect/p/nejroset-dlya-sokrashheniya-teksta/</small></td><td>65 %</td><td><a href="https://www.directline.pro/connect/p/analogi-chatgpt/" target="_blank" rel="noopener">Аналоги ChatGPT: ТОП-15 альтернатив чата GPT в России бесплатно и платно</a><small>/connect/p/analogi-chatgpt/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/nejroset-dlya-resheniya-zadach-po-programmirovaniyu/" target="_blank" rel="noopener">ТОП-10 нейросетей для решения задач по программированию</a><small>/connect/p/nejroset-dlya-resheniya-zadach-po-programmirovaniyu/</small></td><td>65 %</td><td><a href="https://www.directline.pro/connect/p/nejroset-pereskaz-teksta/" target="_blank" rel="noopener">Лучшие нейросети для пересказа текста: генераторы для пересказа статей</a><small>/connect/p/nejroset-pereskaz-teksta/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/zzz-donat/" target="_blank" rel="noopener">Донат ZZZ: ТОП-8 способов купить подписку в Zenless Zone Zero</a><small>/connect/p/zzz-donat/</small></td><td>63 %</td><td><a href="https://www.directline.pro/connect/p/kupit-monety-tik-tok/" target="_blank" rel="noopener">Купить монеты TikTok в России: ТОП-8 способов покупки TikTok Coins</a><small>/connect/p/kupit-monety-tik-tok/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/programma-dlya-rassylki-pisem/" target="_blank" rel="noopener">ТОП‑8 программ для рассылки писем: лучшие инструменты для автоматизации рассылки</a><small>/connect/p/programma-dlya-rassylki-pisem/</small></td><td>63 %</td><td><a href="https://www.directline.pro/connect/p/kak-sdelat-massovuyu-email-rassylku/" target="_blank" rel="noopener">Как сделать массовую email‑рассылку: лучшие сервисы для рассылки</a><small>/connect/p/kak-sdelat-massovuyu-email-rassylku/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/ii-portret-po-foto/" target="_blank" rel="noopener">ИИ-портрет по фото: ТОП-10 нейросетей для генерации портрета по фотографии</a><small>/connect/p/ii-portret-po-foto/</small></td><td>62 %</td><td><a href="https://www.directline.pro/connect/p/nejroset-sozdat-avatarku-po-foto-besplatno/" target="_blank" rel="noopener">Нейросеть для создания аватарки по фото: ТОП-10 бесплатных и платных ИИ-сервисов</a><small>/connect/p/nejroset-sozdat-avatarku-po-foto-besplatno/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/nejroset-dlya-sozdaniya-diagramm/" target="_blank" rel="noopener">Нейросети для создания диаграмм: обзор 10 ИИ-ресурсов для помощи в генерации диаграмм</a><small>/connect/p/nejroset-dlya-sozdaniya-diagramm/</small></td><td>62 %</td><td><a href="https://www.directline.pro/connect/p/analogi-chatgpt/" target="_blank" rel="noopener">Аналоги ChatGPT: ТОП-15 альтернатив чата GPT в России бесплатно и платно</a><small>/connect/p/analogi-chatgpt/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/deshevye-esim/" target="_blank" rel="noopener">ТОП-7 дешевых eSIM: рейтинг недорогих зарубежных тарифов</a><small>/connect/p/deshevye-esim/</small></td><td>62 %</td><td><a href="https://www.directline.pro/connect/p/esim-azerbajdzhan/" target="_blank" rel="noopener">ТОП-6 eSIM для Азербайджана: рейтинг тарифов для туристов</a><small>/connect/p/esim-azerbajdzhan/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/chat-gpt-dlya-ucheby/" target="_blank" rel="noopener">Чат GPT для учебы: как нейросеть ChatGPT помогает в учебе</a><small>/connect/p/chat-gpt-dlya-ucheby/</small></td><td>62 %</td><td><a href="https://www.directline.pro/connect/p/chat-gpt-dlya-testa/" target="_blank" rel="noopener">Чат ГПТ для теста: как решать тесты с помощью ChatGPT</a><small>/connect/p/chat-gpt-dlya-testa/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/chat-gpt-dlya-dz/" target="_blank" rel="noopener">Чат ГПТ для ДЗ: выполнение домашнего задания с помощью ChatGPT</a><small>/connect/p/chat-gpt-dlya-dz/</small></td><td>61 %</td><td><a href="https://www.directline.pro/connect/p/chat-gpt-dlya-testa/" target="_blank" rel="noopener">Чат ГПТ для теста: как решать тесты с помощью ChatGPT</a><small>/connect/p/chat-gpt-dlya-testa/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/ii-dlya-sozdaniya-plana-uroka/" target="_blank" rel="noopener">Лучшие ИИ-сервисы для создания плана урока: подборка нейросетей онлайн</a><small>/connect/p/ii-dlya-sozdaniya-plana-uroka/</small></td><td>59 %</td><td><a href="https://www.directline.pro/connect/p/annotaciya-nejroset/" target="_blank" rel="noopener">Нейросети для аннотаций: 10 ИИ-сервисов для помощи в написании аннотации к тексту или статье онлайн</a><small>/connect/p/annotaciya-nejroset/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/zadonatit-v-zepeto/" target="_blank" rel="noopener">Задонатить в ZEPETO: ТОП-7 способов купить ZEM и кристаллы</a><small>/connect/p/zadonatit-v-zepeto/</small></td><td>59 %</td><td><a href="https://www.directline.pro/connect/p/drag-racing-donat/" target="_blank" rel="noopener">Донат Drag Racing: ТОП-7 способов задонатить в Уличные гонки</a><small>/connect/p/drag-racing-donat/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/nejroset-dlya-sozdaniya-rabochih-listov/" target="_blank" rel="noopener">Лучшие нейросети для создания рабочих листов</a><small>/connect/p/nejroset-dlya-sozdaniya-rabochih-listov/</small></td><td>58 %</td><td><a href="https://www.directline.pro/connect/p/annotaciya-nejroset/" target="_blank" rel="noopener">Нейросети для аннотаций: 10 ИИ-сервисов для помощи в написании аннотации к тексту или статье онлайн</a><small>/connect/p/annotaciya-nejroset/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/kak-popolnit-koshelek-gog-v-rossii/" target="_blank" rel="noopener">Как пополнить кошелек GOG в России: ТОП-7 способов оплаты</a><small>/connect/p/kak-popolnit-koshelek-gog-v-rossii/</small></td><td>57 %</td><td><a href="https://www.directline.pro/connect/p/drag-racing-donat/" target="_blank" rel="noopener">Донат Drag Racing: ТОП-7 способов задонатить в Уличные гонки</a><small>/connect/p/drag-racing-donat/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/esim-drugoj-strany/" target="_blank" rel="noopener">eSIM другой страны: ТОП-7 глобальных eSIM для нескольких стран</a><small>/connect/p/esim-drugoj-strany/</small></td><td>54 %</td><td><a href="https://www.directline.pro/connect/p/esim-azerbajdzhan/" target="_blank" rel="noopener">ТОП-6 eSIM для Азербайджана: рейтинг тарифов для туристов</a><small>/connect/p/esim-azerbajdzhan/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/crm-dlya-stomatologii/" target="_blank" rel="noopener">Эффективное управление: ТОП-11 CRM для стоматологии</a><small>/connect/p/crm-dlya-stomatologii/</small></td><td>54 %</td><td><a href="https://www.directline.pro/connect/p/crm-dlya-restoranov/" target="_blank" rel="noopener">Рейтинг лучших CRM для ресторанов и кафе</a><small>/connect/p/crm-dlya-restoranov/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/nejroset-dlya-resheniya-zadach-po-teoreticheskoj-mekhanike/" target="_blank" rel="noopener">Нейросети для решения задач по теоретической механике: 10 сайтов для помощи в 2026 году</a><small>/connect/p/nejroset-dlya-resheniya-zadach-po-teoreticheskoj-mekhanike/</small></td><td>53 %</td><td><a href="https://www.directline.pro/connect/p/nejroset-pereskaz-teksta/" target="_blank" rel="noopener">Лучшие нейросети для пересказа текста: генераторы для пересказа статей</a><small>/connect/p/nejroset-pereskaz-teksta/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/kupit-podpisku-grok/" target="_blank" rel="noopener">Как купить подписку Grok из России: рабочие способы оплаты</a><small>/connect/p/kupit-podpisku-grok/</small></td><td>53 %</td><td><a href="https://www.directline.pro/connect/p/tripo-ai-kupit-podpisku/" target="_blank" rel="noopener">Купить подписку Tripo AI: рабочие варианты для оплаты из России</a><small>/connect/p/tripo-ai-kupit-podpisku/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/genshin-impact-donat/" target="_blank" rel="noopener">Донат в Genshin Impact: как оплатить покупки в игре из России</a><small>/connect/p/genshin-impact-donat/</small></td><td>52 %</td><td><a href="https://www.directline.pro/connect/p/tripo-ai-kupit-podpisku/" target="_blank" rel="noopener">Купить подписку Tripo AI: рабочие варианты для оплаты из России</a><small>/connect/p/tripo-ai-kupit-podpisku/</small></td></tr><tr><td><a href="https://www.directline.pro/connect/p/arknights-endfield-donat/" target="_blank" rel="noopener">Донат Arknights Endfield: ТОП-8 способов пополнить аккаунт и купить пропуск</a><small>/connect/p/arknights-endfield-donat/</small></td><td>51 %</td><td><a href="https://www.directline.pro/connect/p/marvel-rivals-donat/" target="_blank" rel="noopener">Донат Marvel Rivals: как купить кристаллы, скины и боевой пропуск</a><small>/connect/p/marvel-rivals-donat/</small></td></tr></tbody></table></div>
+
+<h2 id="что-показали-тексты">Что показали тексты</h2>
+<p>Данные для поиска причины, на решение по странице не влияют.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Признак</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Рост перед ударом</td>
+<td>2 629 страниц в июне, +1 655 до августовского апдейта, 78 % прироста каталог</td>
+</tr>
+<tr>
+<td>Чужие отзывы</td>
+<td>908 страниц каталога, машинный перевод с внешней площадки</td>
+</tr>
+<tr>
+<td>Один шаблон</td>
+<td>1 235 из 2 727 статей: одинаковый абзац о рейтинге и партнёрские карточки</td>
+</tr>
+<tr>
+<td>Похожие статьи</td>
+<td>535 статей. Учёба, оплата сервисов, накрутка, CRM</td>
+</tr>
+<tr>
+<td>Два и более признака массовости</td>
+<td>60 % страниц</td>
+</tr>
+<tr>
+<td>Дословный повтор</td>
+<td>медиана 9 %, статьи ноября и декабря около 1 %</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Массовые страницы не упали сильнее остальных.</strong> Медиана в августе от −96 % до −98 % при любом числе признаков. Фильтр действует на весь домен, правка отдельных статей показы не вернёт.</li>
+<li><strong>Похожие статьи до августа работали лучше остальных:</strong> медиана 131 показ против 58 за 14 дней.</li>
+</ul>
+<p>Показы за 14 дней до и после августовского апдейта:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Страницы</th>
+<th>До</th>
+<th>После</th>
+<th>Изменение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Аккаунты веб-сервисов</td>
+<td>10 417</td>
+<td>1 814</td>
+<td>−83 %</td>
+</tr>
+<tr>
+<td>Остальной сайт</td>
+<td>87 947</td>
+<td>8 388</td>
+<td>−90 %</td>
+</tr>
+<tr>
+<td>Накрутка</td>
+<td>25 088</td>
+<td>1 675</td>
+<td>−93 %</td>
+</tr>
+<tr>
+<td>18+</td>
+<td>8 769</td>
+<td>482</td>
+<td>−95 %</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Близость к теме сайта:</strong> ближняя четверть статей −86 %, дальняя −97 %. Корреляция 0,17.</li>
+<li><strong>Партнёрские витрины:</strong> −92 % против −90 % без них.</li>
+</ul>
+<h2 id="рост-объёма">Рост объёма</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -43,54 +190,61 @@
 </tr>
 <tr>
 <td>05.06.2026</td>
-<td>1 368</td>
+<td>1 368</td>
 <td>чат</td>
 </tr>
 <tr>
 <td>30.09.2026</td>
-<td>1 827</td>
+<td>1 827</td>
 <td>чат</td>
 </tr>
 <tr>
 <td>16.12.2026</td>
-<td>2 422</td>
+<td>2 422</td>
 <td>чат</td>
 </tr>
 <tr>
 <td>25.12.2026</td>
-<td>2 466</td>
+<td>2 466</td>
 <td>сайт</td>
 </tr>
 </tbody>
 </table></div>
-<p>Кроме статей, на сайте 1 187 карточек сервисов и 424 страницы отзывов о них.</p>
-<h2 id="какие-темы-и-когда">Какие темы и когда</h2>
+<p>Плюс 1 187 карточек сервисов и 424 страницы отзывов.</p>
+<figure><div class="scroll"><img src="assets/publications.svg" alt="Статьи по месяцам: 27 в октябре 2025, 470 в ноябре, 216 в декабре; в 2026 от 15 в январе до 155 в июле, 97 в августе, 108, 165, 265 и 282 с сентября по декабрь" loading="lazy"></div></figure>
+<p>Статьи, открытые на 25.12.2026, по дате публикации. Удалённых нет, у перенесённых дата из блога, декабрь неполный.</p>
+<ul>
+<li><strong>Сентябрь – декабрь: 820 статей,</strong> треть раздела. Март – июнь: 428.</li>
+<li><strong>Темп:</strong> 13 материалов в день с 09.11 по 15.12, около 5 с 16.12.</li>
+<li><strong>Внешние авторы:</strong> 56 статей из 1 368 на 05.06.2026 (4 %), 215 из 1 827 на 30.09.2026 (12 %). Остальное выпустил сам сайт.</li>
+</ul>
+<h2 id="темы">Темы</h2>
 <div class="scroll"><table>
 <thead>
 <tr>
 <th>Тема</th>
 <th>Когда</th>
-<th>Что сейчас</th>
+<th>Статус</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>Подборки сервисов «ТОП-10»</td>
-<td>с запуска, пришли из блога</td>
+<td>с запуска, из блога</td>
 <td>открыты</td>
 </tr>
 <tr>
 <td>Дипломы, курсовые, эссе</td>
 <td>из блога, 114 текстов</td>
-<td>открыты; одну статью снял РКН</td>
+<td>открыты, одну статью снял РКН</td>
 </tr>
 <tr>
 <td>Накрутка соцсетей</td>
 <td>из блога, около 60 страниц</td>
-<td>закрыты от Google 18.12</td>
+<td>noindex для Google с 18.12</td>
 </tr>
 <tr>
-<td>18+, «раздеваторы», ИИ-девушки</td>
+<td>18+, ИИ-девушки</td>
 <td>с января 2026</td>
 <td>удалены</td>
 </tr>
@@ -102,7 +256,7 @@
 <tr>
 <td>Каталог нейросетей</td>
 <td>08.07 и 03.08.2026</td>
-<td>закрыт от Google 18.12</td>
+<td>noindex для Google с 18.12</td>
 </tr>
 <tr>
 <td>Инфостатьи про IT и digital</td>
@@ -117,49 +271,12 @@
 <tr>
 <td>Массовые ИИ-статьи</td>
 <td>09.11 – 16.12.2026</td>
-<td>открыты, выпуск остановлен</td>
-</tr>
-</tbody>
-</table></div>
-<h2 id="авторы">Авторы</h2>
-<ul>
-<li><strong>Цель</strong> (25.12.2025): 50–100 внешних авторов и 80–90 % трафика за счёт их статей.</li>
-<li><strong>Факт на 05.06.2026:</strong> 56 внешних статей из 1 368, это 4 %. К 30.09 их 215 из 1 827, или 12 %.</li>
-<li><strong>Модерация в августе:</strong> прислали 85 статей, отклонили 46.</li>
-</ul>
-<h2 id="правила-для-чужих-статей">Правила для чужих статей</h2>
-<div class="scroll"><table>
-<thead>
-<tr>
-<th>Дата</th>
-<th>Правило</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>30.10.2025</td>
-<td>без чужих обзоров «лучших» и реферальных ссылок</td>
-</tr>
-<tr>
-<td>25.12.2025</td>
-<td>берём всё, кроме дублей и неуникального</td>
-</tr>
-<tr>
-<td>13.02.2026</td>
-<td>«надо принимать всех»</td>
-</tr>
-<tr>
-<td>16.02.2026</td>
-<td>отказываем, только если тема нужна самим в ближайшие 2 месяца</td>
-</tr>
-<tr>
-<td>24.12.2026</td>
-<td>раздел для авторов не закрываем, упор на качество</td>
+<td>открыты, темп снижен</td>
 </tr>
 </tbody>
 </table></div>
 
-<div class="pager"><a href="recovery.html">← Восстановление</a><a href="works.html">Работы →</a></div>
+<div class="pager"><a href="indexing.html">← Индексация и ссылки</a><a href="timeweb.html">Timeweb Community →</a></div>
 <footer>Составлено 25.12.2026 по keks, Worksection и самому сайту, позиции из CRAB добавлены 26.12.2026, данные Search Console и анализ текстов 27.12.2026. <a href="https://github.com/serjnsk/project_analyze">Исходники на GitHub</a></footer>
 </main>
 </div>
