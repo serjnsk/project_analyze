@@ -8,7 +8,7 @@
 - **Worksection**: около 110 задач, ≈1000 часов работы;
 - **CRAB**: 60 срезов позиций по ~2000 ключам.
 
-> **Удобнее читать на сайте: [serjnsk.github.io/saloncascabel-history/saloncascabel](https://serjnsk.github.io/saloncascabel-history/saloncascabel/).** Суммы, ставки, цены и данные серверов в публичной версии заменены на ████.
+> **Удобнее читать на сайте: [serjnsk.github.io/project_analyze/saloncascabel](https://serjnsk.github.io/project_analyze/saloncascabel/).** Суммы, ставки, цены и данные серверов в публичной версии заменены на ████.
 
 ---
 

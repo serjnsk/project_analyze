@@ -32,4 +32,4 @@ python scripts/build_site.py
 
 Имена заменены ролями, суммы скрыты. Опубликовать: `sh scripts/publish_site.sh`.
 
-Сайт: https://serjnsk.github.io/saloncascabel-history/
+Сайт: https://serjnsk.github.io/project_analyze/

@@ -3,7 +3,7 @@ NAME = 'directline.pro/connect'
 SUB = 'история раздела, 2025–2026'
 TITLE = 'История «Коннекта»'
 DESC = 'Как раздел directline.pro/connect вырос на силе домена и потерял Google: 2025–2026'
-FOOTER = 'Составлено 25.12.2026 по keks, Worksection и самому сайту, позиции из CRAB добавлены 26.12.2026, данные Search Console 27.12.2026. <a href="https://github.com/serjnsk/saloncascabel-history">Исходники на GitHub</a>'
+FOOTER = 'Составлено 25.12.2026 по keks, Worksection и самому сайту, позиции из CRAB добавлены 26.12.2026, данные Search Console 27.12.2026. <a href="https://github.com/serjnsk/project_analyze">Исходники на GitHub</a>'
 
 PAGES = [
     ('01-chronology', 'chronology.html', 'Хронология', 'От идеи летом 2025 года до чистки в декабре 2026-го'),

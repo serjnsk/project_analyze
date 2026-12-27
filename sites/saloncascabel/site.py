@@ -8,7 +8,7 @@ NAME = 'saloncascabel.com'
 SUB = 'история сайта, 2022–2026'
 TITLE = 'История saloncascabel.com'
 DESC = 'Как испанский обзорник казино вырос, упал и переехал: 2022–2026'
-FOOTER = 'Составлено 18.12.2026 по keks, Worksection и CRAB. Суммы, ставки и данные серверов скрыты. <a href="https://github.com/serjnsk/saloncascabel-history">Исходники на GitHub</a>'
+FOOTER = 'Составлено 18.12.2026 по keks, Worksection и CRAB. Суммы, ставки и данные серверов скрыты. <a href="https://github.com/serjnsk/project_analyze">Исходники на GitHub</a>'
 
 PAGES = [  # исходник, адрес, название, описание для главной
     ('01-chronology', 'chronology.html', 'Хронология', 'Вся история по этапам и месяцам, 2022–2026'),
