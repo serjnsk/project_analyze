@@ -3,7 +3,7 @@ NAME = 'directline.pro/connect'
 SUB = 'история раздела, 2025–2026'
 TITLE = 'История «Коннекта»'
 DESC = 'Как раздел directline.pro/connect вырос на силе домена и потерял Google: 2025–2026'
-FOOTER = 'Составлено 25.12.2026 по keks, Worksection и самому сайту, позиции из CRAB добавлены 26.12.2026. <a href="https://github.com/serjnsk/saloncascabel-history">Исходники на GitHub</a>'
+FOOTER = 'Составлено 25.12.2026 по keks, Worksection и самому сайту, позиции из CRAB добавлены 26.12.2026, данные Search Console 27.12.2026. <a href="https://github.com/serjnsk/saloncascabel-history">Исходники на GitHub</a>'
 
 PAGES = [
     ('01-chronology', 'chronology.html', 'Хронология', 'От идеи летом 2025 года до чистки в декабре 2026-го'),
@@ -13,6 +13,7 @@ PAGES = [
     ('05-content', 'content.html', 'Контент и авторы', 'Темы, объёмы, внешние авторы'),
     ('06-works', 'works.html', 'Работы', 'Часы, разработка, открытые задачи'),
     ('07-team-and-sources', 'team.html', 'Команда и источники', 'Кто чем занимался, откуда данные, ограничения'),
+    ('08-search-console', 'search-console.html', 'Search Console', 'Два удара по датам, аномалия ноября и план выхода'),
 ]
 ALT = {
     'positions.svg': 'Ключи в топ-10 Google: статьи из блога 1281 в октябре 2025, 747 перед обвалом, 98 после; накрутка 283 и 39; календарь 117 и 10. Числа есть в таблице ниже',

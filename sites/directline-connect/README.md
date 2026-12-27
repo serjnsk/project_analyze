@@ -13,5 +13,6 @@
 | [05 · Контент и авторы](docs/05-content.md) | темы, объёмы, авторы |
 | [06 · Работы](docs/06-works.md) | часы, разработка |
 | [07 · Команда и источники](docs/07-team-and-sources.md) | источники и ограничения |
+| [08 · Search Console](docs/08-search-console.md) | два удара, причина, план выхода |
 
 Данные лежат в [`data/`](data/), графики строит [`scripts/charts.py`](scripts/charts.py). Позиции взяты из CRAB (проект 1682), таблицу из выгрузок собирает [`scripts/crab_positions.py`](scripts/crab_positions.py).
