@@ -1,0 +1,68 @@
+/* сводная таблица страниц: шире текста, чтобы колонки помещались */
+.pvt{margin:20px 0 8px}
+@media (min-width:1200px){.pvt{width:calc(100vw - 264px - 144px);max-width:1440px}}
+.pvt-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:14px}
+.pvt label{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.pvt label.grow{flex:1 1 200px;max-width:340px}
+.pvt select,.pvt input,.pvt-bar button{font:inherit;font-size:15px;min-height:40px;border:1px solid #8d939d;border-radius:6px;background:#fff;color:var(--ink);padding:0 10px;max-width:100%}
+.pvt select{max-width:230px}
+.pvt input{width:100%}
+.pvt-bar button{cursor:pointer;color:var(--accent)}
+.pvt-bar button:hover{background:var(--soft)}
+.pvt-n{margin:4px 0 0;font-size:15px;max-width:none}
+.pvt .scroll{margin:8px 0 12px;max-height:80vh;overflow:auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pvt table{border-collapse:separate;border-spacing:0;min-width:1180px;font-size:15px}
+.pvt th,.pvt td{padding:9px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line);background:#fff}
+.pvt th:first-child,.pvt td:first-child{position:sticky;left:0;z-index:1;text-align:left;white-space:normal;width:34%;min-width:320px;border-right:1px solid var(--line)}
+.pvt thead th{position:sticky;top:0;z-index:2;vertical-align:bottom;line-height:1.25}
+.pvt thead th:first-child{z-index:3}
+.pvt thead button,.pvt tbody button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:inherit;cursor:pointer}
+.pvt thead button:hover{color:var(--ink);text-decoration:underline}
+.pvt th[aria-sort] button{color:var(--ink)}
+.pvt .l1 td{background:var(--soft);font-weight:600}
+.pvt .l2 td:first-child{padding-left:30px}
+.pvt .l3 td:first-child{padding-left:52px}
+.pvt .l3 td{vertical-align:top}
+.pvt .tw{display:flex;gap:8px;align-items:center;width:100%;min-height:24px}
+.pvt .tw svg{width:11px;height:11px;flex:none;transition:transform .12s}
+.pvt .tw[aria-expanded=true] svg{transform:rotate(90deg)}
+.pvt .l3 a{overflow-wrap:anywhere}
+.pvt .l3 small{display:block;color:var(--muted);font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.pvt .d{text-align:left;white-space:normal}
+.pvt .d small{font-size:13px}
+.pvt .d b{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--c)}
+.pvt .zero{color:#767b84}
+.pvt .more{color:var(--accent);min-height:32px;text-decoration:underline;text-underline-offset:3px}
+.pvt tfoot td{font-weight:600;position:sticky;bottom:0;border-bottom:0;border-top:1px solid #8d939d}
+@media (max-width:900px){
+ .pvt-bar{display:grid;grid-template-columns:1fr 1fr}
+ .pvt label.grow{grid-column:1/-1;max-width:none}
+ .pvt select,.pvt input,.pvt-bar button{min-height:44px;font-size:16px;width:100%;max-width:none;min-width:0}
+ .pvt label{min-width:0}
+ .pvt-bar button{grid-column:auto}
+ .pvt .scroll table{min-width:1040px}
+ .pvt th:first-child,.pvt td:first-child{min-width:190px;width:190px}
+ .pvt .l2 td:first-child{padding-left:16px}
+ .pvt .l3 td:first-child{padding-left:16px}
+ .pvt .tw{min-height:44px}
+ .pvt td{vertical-align:middle}
+}
+@media (prefers-reduced-motion:reduce){.pvt .tw svg{transition:none}}
+
+/* решения: страницы вместо счётчиков */
+.dec td{vertical-align:top}
+.dec ul{margin:0;padding:0;list-style:none}
+.dec li+li{margin-top:8px}
+.dec small,.names small{display:block;color:var(--muted);font-size:14px;line-height:1.4}
+.dec .all{white-space:nowrap}
+.names{columns:2;column-gap:32px}
+.names li{break-inside:avoid}
+@media (max-width:900px){
+ .names{columns:1}
+ .dec,.dec tbody,.dec tr,.dec td{display:block;width:auto;min-width:0}
+ .scroll table.dec{min-width:0;width:100%}
+ .dec thead{display:none}
+ .dec tr{padding:14px 0;border-bottom:1px solid var(--line)}
+ .dec td{border:0;padding:0 0 6px}
+ .dec td:first-child{font-weight:600}
+}

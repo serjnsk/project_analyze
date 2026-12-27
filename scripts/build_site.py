@@ -4,6 +4,7 @@
 usage: python scripts/build_site.py [out_dir]      (нужен пакет markdown-it-py)
 
 Новый проект: папка sites/<имя>/ с site.py, home.html, docs/, assets/, data/.
+Готовый HTML-блок: файл blocks/<имя>.html, в тексте на его месте строка <!-- имя -->.
 Если в текстах встречается ████, на его месте рисуется размытая заглушка.
 """
 import html, importlib.util, json, re, shutil, sys
@@ -45,13 +46,13 @@ def chart(c):
     head = ''.join(f'<th>{s["label"]}</th>' for s in c['series'])
     trs = ''.join('<tr><td>' + ru(r[0]) + '</td>' + ''.join(f'<td>{"—" if v is None else v}</td>' for v in r[1:]) + '</tr>' for r in c['rows'])
     ev = ''.join(f'<li><strong>{e["title"]}</strong>, {e["date"]}. {e["text"]}</li>' for e in c['events'])
-    data = json.dumps({k: c[k] for k in ('series', 'rows', 'start', 'end', 'ymax', 'ticks', 'marks', 'aria')}
+    data = json.dumps({k: c[k] for k in ('series', 'rows', 'start', 'end', 'ymax', 'ticks', 'marks', 'aria', 'stages', 'stages_page', 'hits') if k in c}
                       | {'events': [{'from': e['from'], 'to': e['to']} for e in c['events']]}, ensure_ascii=False).replace('</', '<\\/')
     return f'''<figure class="pos">
 <ul class="legend">{legend}</ul>
 <div class="plot" tabindex="0" role="group" aria-label="График. Стрелки влево и вправо переключают даты"></div>
 <figcaption>{c['caption']}</figcaption>
-<ol class="events">{ev}</ol>
+{f'<ol class="events">{ev}</ol>' if ev else ''}
 <details><summary>Показать данные таблицей</summary><div class="scroll"><table><thead><tr><th>Дата</th>{head}</tr></thead><tbody>{trs}</tbody></table></div></details>
 <script type="application/json" class="pos-data">{data}</script>
 </figure>'''
@@ -69,12 +70,13 @@ def fix_link(s, href):
     if href.startswith(('http', '#', 'mailto:')):
         return href
     path, _, frag = href.partition('#')
+    path, _, query = path.partition('?')
     name = Path(path).name
     if name == 'README.md':
         return 'index.html'
     if name.endswith('.md'):
-        return s.url[name[:-3]] + (f'#{frag}' if frag else '')
-    return path.replace('../', '')
+        return s.url[name[:-3]] + (f'?{query}' if query else '') + (f'#{frag}' if frag else '')
+    return path.replace('../', '') + (f'?{query}' if query else '')
 
 
 def convert(s, src):
@@ -107,7 +109,11 @@ def convert(s, src):
                   lambda m: figure(s, m[1]), body)
     body = body.replace('<table>', '<div class="scroll"><table>').replace('</table>', '</table></div>')
     body = body.replace('<div class="scroll"><div class="scroll"><table>', '<div class="scroll"><table>').replace('</table></div></div>', '</table></div>')
+    body = re.sub(r'<table>(?=\s*<thead>\s*<tr>\s*<th>Дата</th>\s*<th>Событие</th>\s*</tr>)', '<table class="dates">', body)
     body = re.sub(r'(?<![\w&/"=])#(\d{8})\b', r'<span class="task">#\1</span>', body)
+    body = re.sub(r'<td>.*?</td>', lambda m: re.sub(r'(?<=\d) (?=\d{3}(?!\d)|%)', '\u00a0', m[0]), body, flags=re.S)  # числа в таблицах не рвутся
+    toc = re.findall(r'id="([\w-]+)" data-toc="([^"]+)"', body) or toc
+    body = re.sub(r'<!-- (\w+) -->', lambda m: (s.dir / 'blocks' / f'{m[1]}.html').read_text(encoding='utf-8'), body)
     return title, toc, mask(body)
 
 
@@ -146,8 +152,10 @@ def page(s, url, title, desc, body, toc=(), idx=None):
     for u, name in [('index.html', 'Главное')] + [(p[1], p[2]) for p in s.PAGES]:
         cur = u == url
         sub = ''
-        if cur and toc:
+        if cur and toc and getattr(s, 'MENU_TOC', True):
             sub = '<ul class="toc">' + ''.join(f'<li><a href="#{i}">{html.escape(t)}</a></li>' for i, t in toc) + '</ul>'
+        if u in getattr(s, 'GROUPS', {}):
+            items.append(f'<li class="grp">{s.GROUPS[u]}</li>')
         items.append(f'<li><a href="{u}"{" aria-current=page" if cur else ""}>{name}</a>{sub}</li>')
     pager = ''
     if idx is not None:
@@ -171,6 +179,8 @@ def build(s):
     for i, (src, url, name, desc) in enumerate(s.PAGES):
         title, toc, body = convert(s, src)
         (out / url).write_text(page(s, url, title, desc, body, toc, i), encoding='utf-8')
+    for old, new in getattr(s, 'MOVED', {}).items():
+        (out / old).write_text(f'<!DOCTYPE html><html lang="ru"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Раздел переехал</title><meta http-equiv="refresh" content="0;url={new}"><p><a href="{new}">Раздел переехал</a></p></html>', encoding='utf-8')
     home = (s.dir / 'home.html').read_text(encoding='utf-8')
     sections = ''.join(f'<li><a href="{u}">{n}</a><span>{d}</span></li>' for _, u, n, d in s.PAGES)
     home = home.replace('{{sections}}', sections)
@@ -186,6 +196,7 @@ def check():
             if href.startswith(('http', 'data:', 'mailto:')):
                 continue
             path, _, frag = html.unescape(unquote(href)).partition('#')
+            path = path.partition('?')[0]
             target = (f.parent / path).resolve() if path else f
             if not target.exists() or (frag and f'id="{frag}"' not in pages.get(target, '')):
                 print('битая ссылка', f.relative_to(OUT.resolve()), href)

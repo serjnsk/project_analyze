@@ -67,33 +67,7 @@ for n, s, c in (('18+ и ИИ-девушки', 52, CRIT), ('Аккаунты', 2
 ax.axis('off'); ax.set_xlim(0, 100); ax.set_ylim(-.65, .4)
 save(fig, 'topics.svg')
 
-# 4. жизненный цикл
-fig, ax = plt.subplots(figsize=(12, 4.9))
-for a, b, n, c in (('2025-07-17', '2025-10-20', 'Идея', AXIS), ('2025-10-20', '2026-02-28', 'Запуск и перенос', BLUE),
-                   ('2026-03-01', '2026-08-20', 'Рост на «серых» темах', AQUA), ('2026-08-21', '2026-12-25', 'Обвал', CRIT)):
-    ax.barh(0, D(b) - D(a), left=D(a), height=.5, color=c)
-    ax.text(D(a) + (D(b) - D(a)) / 2, 0, n, ha='center', va='center', color=INK if c == AXIS else 'white', fontweight='bold')
-EV = [('2025-09-08', 1, 'блокировка РКН\n08–23.09.2025'), ('2025-10-20', 2, 'выкат\n20.10.2025'), ('2025-12-04', 1, 'массовый перенос\nблога, 12.2025'),
-      ('2026-02-02', 2, 'личный кабинет\n02.02.2026'), ('2026-07-08', 2, '500 сервисов\n08.07.2026'),
-      ('2026-08-21', 1, 'обвал в Google\n21.08.2026'), ('2026-11-09', 2, 'массовые ИИ-статьи\nс 09.11.2026'), ('2026-12-18', 1, 'noindex\n18.12.2026')]
-for d, lv, t in EV:
-    yy = .55 + lv * .62
-    c = CRIT if 'обвал' in t else INK2
-    ax.plot([D(d)] * 2, [.25, yy - .05], color=c, lw=1)
-    ax.text(D(d), yy, t, ha='center', va='bottom', fontsize=11, color=c)
-for a, b, yy, t, c in (('2026-01-03', '2026-09-12', -.62, 'статьи 18+', CRIT), ('2026-07-08', '2026-08-12', -1.0, 'выкат каталога', VIOLET),
-                       ('2026-11-09', '2026-12-16', -1.0, 'массовая выписка', VIOLET)):
-    ax.barh(yy, D(b) - D(a), left=D(a), height=.17, color=c)
-    ax.text(D(a), yy - .13, t, va='top', fontsize=10.5)
-ax.set_ylim(-1.75, 2.35); ax.yaxis.set_visible(False)
-for s in ax.spines.values():
-    s.set_visible(False)
-ax.xaxis.set_major_locator(mdates.MonthLocator())
-ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, p=None: MON[mdates.num2date(x).month - 1] + (f'\n{mdates.num2date(x).year}' if mdates.num2date(x).month in (1,) else '')))
-ax.set_xlim(D('2025-07-01'), D('2027-01-12')); ax.tick_params(length=0)
-save(fig, 'lifecycle.svg')
-
-# 5. позиции в Google по данным CRAB
+# 4. позиции в Google по данным CRAB
 rows = [r for r in csv.DictReader(open(H / 'data/positions_crab_1682.csv')) if r['engine'] == 'Google']
 fig, ax = plt.subplots(figsize=(12, 4.6))
 for topic, c, dy in (('Статьи из блога', BLUE, 0), ('Накрутка', ORANGE, 0), ('Календарь событий', AQUA, -95)):
@@ -109,3 +83,38 @@ ax.set_xlim(D('2025-10-01'), D('2027-01-05'))
 ax.xaxis.set_major_locator(mdates.MonthLocator())
 ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda x, p=None: MON[mdates.num2date(x).month - 1] + (f'\n{mdates.num2date(x).year}' if mdates.num2date(x).month == 1 else '')))
 save(fig, 'positions.svg')
+
+# 5. темы и форматы: Timeweb Community рядом с Коннектом
+rows = list(csv.DictReader(open(H / 'data/timeweb_groups.csv', encoding='utf-8')))
+tot = {k: sum(int(r[k]) for r in rows if r['group'] == 'top') for k in ('timeweb', 'connect')}
+for grp, name in (('top', 'timeweb-topics.svg'), ('fmt', 'timeweb-formats.svg')):
+    rs = [r for r in rows if r['group'] == grp]
+    share = lambda r, k: 100 * int(r[k]) / tot[k]
+    fig, ax = plt.subplots(figsize=(9.6, .52 * len(rs) + .7))
+    for i, r in enumerate(rs):
+        for k, c, dy in (('timeweb', BLUE, .19), ('connect', ORANGE, -.19)):
+            s = share(r, k)
+            ax.barh(-i + dy, s, height=.34, color=c)
+            ax.text(s + .4, -i + dy, f'{s:.0f} %' if s >= .5 or not int(r[k]) else '<1 %', va='center', fontsize=10.5)
+    ax.set_yticks([-i for i in range(len(rs))]); ax.set_yticklabels([r['name'] for r in rs]); ax.tick_params(axis='y', length=0)
+    ax.set_xticks([]); ax.spines['bottom'].set_visible(False); ax.set_ylim(-len(rs) + .4, .6)
+    ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c) for c in (BLUE, ORANGE)], labels=['Timeweb Community', 'Коннект'],
+              loc='lower right', frameon=False, fontsize=11.5, handlelength=1, handleheight=1)
+    save(fig, name)
+
+# 6. статьи по месяцам в одном масштабе
+rows = list(csv.DictReader(open(H / 'data/timeweb_months.csv')))
+x = [D(r['month'] + '-15') for r in rows]
+fig, axs = plt.subplots(2, 1, figsize=(9.6, 4.6), sharex=True, sharey=True, gridspec_kw={'hspace': .28})
+top = max(int(r[k]) for r in rows for k in ('timeweb', 'connect'))
+for ax, k, c, n in ((axs[0], 'timeweb', BLUE, 'Timeweb Community'), (axs[1], 'connect', ORANGE, 'Коннект')):
+    v = [int(r[k]) for r in rows]
+    ax.bar(x, v, width=26, color=c)
+    i = v.index(max(v))
+    ax.text(x[i], v[i] + top * .03, f"{v[i]}", ha='center', fontsize=11, fontweight='bold')
+    if k == 'connect':
+        ax.text(x[-1], v[-1] + top * .03, f"{v[-1]}", ha='center', fontsize=11, fontweight='bold')
+    ax.set_title(f"{n}: {sum(v):,}".replace(',', ' ') + ' статей', loc='left', fontsize=12.5, fontweight='bold')
+    ax.set_ylim(0, top * 1.16); ax.set_yticks([0, 200, 400]); ax.grid(axis='y', color=GRID); ax.set_axisbelow(True); ax.spines['left'].set_visible(False); ax.tick_params(axis='y', length=0)
+axs[1].xaxis.set_major_locator(mdates.YearLocator()); axs[1].xaxis.set_major_formatter(mdates.DateFormatter('%Y')); axs[1].set_xlim(D('2016-01-01'), D('2027-01-01'))
+save(fig, 'timeweb-months.svg')

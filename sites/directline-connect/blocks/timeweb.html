@@ -1,0 +1,22 @@
+<link rel="stylesheet" href="assets/pivot.css">
+<div class="pvt" id="pvt">
+<div class="pvt-bar">
+<label>Группировать по<select id="pv-g1"></select></label>
+<label>затем по<select id="pv-g2"></select></label>
+<button type="button" id="pv-all">Свернуть всё</button>
+<button type="button" id="pv-reset">Сбросить</button>
+</div>
+<div class="pvt-bar">
+<label>Тема<select id="pv-top"></select></label>
+<label>Формат<select id="pv-fmt"></select></label>
+<label>Год<select id="pv-yr"></select></label>
+<label>Рубрика<select id="pv-rub"></select></label>
+<label>Признак<select id="pv-fl"></select></label>
+<label class="grow">Название или адрес<input type="search" id="pv-q" autocomplete="off"></label>
+</div>
+<p class="pvt-n" id="pv-n" role="status">Таблица не загрузилась. Откройте отчёт по ссылке, а не файлом.</p>
+<div class="scroll"><table id="pv-t"></table></div>
+<p class="note">Слова и просмотры у статьи: медиана. Просмотры: счётчик на странице за всё время. Повтор: доля текста, которая есть и в других статьях Timeweb. Похожие: сходство текста от 0,5. Витрины: от 10 партнёрских ссылок.</p>
+</div>
+<script src="data/timeweb.js" defer></script>
+<script src="assets/pivot.js" defer></script>
