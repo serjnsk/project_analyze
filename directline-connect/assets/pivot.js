@@ -16,7 +16,7 @@ var link=function(u,t){return'<a href="'+esc(u)+'" target="_blank" rel="noopener
 /* страницы directline.pro */
 function site(D){
 var HOST='https://www.directline.pro',K={u:0,n:1,sec:2,fmt:3,top:4,per:5,mon:6,w:7,ai:8,ac:9,bi:10,ci:11,di:12,dec:13,pct:14,to:15,how:16};
-var COL={0:'#5b5f66',1:'#c3302d',2:'#00805f',3:'#b45f06',4:'#1f5fbf'},dim=dimOf(D,K),step=stepOf(K);
+var COL={0:'#5b5f66',1:'#c3302d',2:'#00805f',3:'#b45f06'},dim=dimOf(D,K),step=stepOf(K);
 var DIM={
  sec:['Раздел',dim('sec')],dec:['Решение',dim('dec')],top:['Тема статьи',dim('top')],fmt:['Формат статьи',dim('fmt')],per:['Период появления',dim('per')],
  mon:['Месяц появления',function(r){var m=r[K.mon];return[m||'0',m?m.slice(5)+'.'+m.slice(0,4):'До октября 2025 или неизвестно']}],
@@ -28,7 +28,6 @@ var C=[
  ['d0','Закрыты<br>noindex',function(a){return a.d0},nf],
  ['d1','Закрыть<br>noindex',function(a){return a.d1},nf],
  ['d3','Переписать',function(a){return a.d3},nf],
- ['d4','Снять<br>noindex',function(a){return a.d4},nf],
  ['d2','Оставить',function(a){return a.d2},nf],
  ['w','Слов',function(a){return a.w},function(v){return v==null?'–':nf(v)}],
  ['ai','Показы<br>в день',function(a){return a.ai/14},small],
@@ -37,13 +36,13 @@ var C=[
  ['dd','Декабрь',function(a){return a.ci>=50?100*(a.di/a.ci-1):null},pct]
 ];
 function agg(q){
- var a={n:q.length,d0:0,d1:0,d2:0,d3:0,d4:0,ai:0,ac:0,bi:0,ci:0,di:0};
+ var a={n:q.length,d0:0,d1:0,d2:0,d3:0,ai:0,ac:0,bi:0,ci:0,di:0};
  q.forEach(function(r){a['d'+r[K.dec]]++;a.ai+=r[K.ai];a.ac+=r[K.ac];a.bi+=r[K.bi];a.ci+=r[K.ci];a.di+=r[K.di]});
  a.w=med(q.map(function(r){return r[K.w]}));return a}
 return{D:D,K:K,HOST:HOST,DIM:DIM,C:C,agg:agg,g:['dec','sec'],url:/^https?:\/\/(www\.)?directline\.pro/,what:'страница',all:'Все страницы: ',hint:'раздел',
  F:[['sec','Все разделы'],['dec','Все решения'],['top','Все темы'],['per','Весь срок']],asc:['da','dd'],
  leaf:function(r,cells){return'<tr class="l3"><td>'+link(HOST+r[K.u],r[K.n])+'<small>'+esc(r[K.u])+'</small></td>'
- +'<td class="d" colspan="6" style="--c:'+COL[r[K.dec]]+'"><b></b>'+D.dims.dec[r[K.dec]]+(r[K.how]?'<small>'+esc(D.dims.how[r[K.how]])+'</small>':'')+(r[K.to]?'<small>'+r[K.pct]+' % текста есть на '+link(HOST+r[K.to],r[K.to])+'</small>':'')+'</td>'+cells(6)+'</tr>'}}}
+ +'<td class="d" colspan="5" style="--c:'+COL[r[K.dec]]+'"><b></b>'+D.dims.dec[r[K.dec]]+(r[K.how]?'<small>'+esc(D.dims.how[r[K.how]])+'</small>':'')+(r[K.to]?'<small>'+r[K.pct]+' % текста есть на '+link(HOST+r[K.to],r[K.to])+'</small>':'')+'</td>'+cells(5)+'</tr>'}}}
 
 /* статьи Timeweb Community */
 function timeweb(D){
